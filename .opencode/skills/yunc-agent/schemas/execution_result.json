@@ -1,0 +1,15 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ExecutionResult",
+  "type": "object",
+  "properties": {
+    "status": {"type": "string", "enum": ["allowed", "refused"]},
+    "task": {"type": "string"},
+    "caa_result": {"type": "object"},
+    "cea_result": {"type": "object"},
+    "refusal_reason": {"type": "string"},
+    "required_context": {"type": "array", "items": {"type": "string"}},
+    "execution_notes": {"type": "string"}
+  },
+  "required": ["status", "task"]
+}

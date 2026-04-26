@@ -10,8 +10,15 @@
 ## Inputs
 
 - Goal description (user-provided or inferred from context)
+- **Context Acquisition output** — validated context graph, signals, constraints
 - Existing codebase state (read relevant files first)
 - Any existing issues, tickets, or design docs
+
+## Pre-Condition
+
+Planning MUST NOT begin until CAA (Context Acquisition Agent) has produced a context graph
+and CEA (Context Enforcement Agent) has validated constraints. If context is missing,
+refuse execution and return `status: REFUSED`.
 
 ## Outputs
 

@@ -2,6 +2,13 @@
 
 This checklist verifies that a phase is truly complete before handing off to the next phase.
 
+## Context Gate (Before ANY Phase)
+
+- [ ] CAA has run and produced a context graph
+- [ ] CEA has validated constraints and detected no critical reality gaps
+- [ ] Constraints, failure modes, and environment assumptions are documented
+- [ ] If any gate fails → REFUSE execution with structured JSON refusal
+
 ## Plan → Develop Handoff
 
 - [ ] Requirements are measurable and verifiable
@@ -9,6 +16,7 @@ This checklist verifies that a phase is truly complete before handing off to the
 - [ ] Every task is ≤200 lines of change
 - [ ] Risks are identified with mitigations
 - [ ] `yunc-log.tsv` has a baseline entry for plan phase
+- [ ] Constraints from CEA are incorporated into plan
 
 ## Develop → Test Handoff
 

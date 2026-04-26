@@ -6,13 +6,33 @@ Turn any coding session into a relentless, measurable improvement engine. Plan �
 
 ## What This Is
 
-`yunc-agent` fuses three proven patterns into a single, project-local OpenCode skill:
+`yunc-agent` is a **Reality-Aligned Agent System** that gates all execution on real-world context and constraints. It fuses four proven patterns into a single, project-local OpenCode skill:
 
 | Pattern | Source | How We Use It |
 |---|---|---|
+| **Context Acquisition Agent (CAA)** | Inspired by autonomous research agents | Web research + data synthesis → context graph |
+| **Context Enforcement Agent (CEA)** | Inspired by constraint programming + red-team analysis | Convert insights → hard constraints + adversarial cases |
 | **Autonomous Iteration Loop** | [uditgoenka/autoresearch](https://github.com/uditgoenka/autoresearch) | Modify → Verify → Keep/Revert across all SDLC phases |
 | **Harness Self-Evolution** | [stanford-iris-lab/meta-harness](https://github.com/stanford-iris-lab/meta-harness) | Agent auto-tunes its own prompts/scripts based on pass/fail history |
-| **Folder-Based Skills Architecture** | [Master Claude Code Skills](https://craftbettersoftware.com/p/master-claude-code-skills-in-5-minutes) | Progressive disclosure, trigger-optimized descriptions, living Gotchas |
+
+### Reality-Aligned Pipeline
+
+```
+Codebase / Idea
+      ↓
+[Context Acquisition Agent]
+      ↓
+[Context Graph + Priors]
+      ↓
+[Context Enforcement Agent]
+      ↓
+[Validated Spec + Constraints + Tests]
+      ↓
+  IF valid → [Execution Agent]
+  IF invalid → REFUSE + return missing context
+      ↓
+[Feedback → Memory → Evolution]
+```
 
 ## Installation
 
@@ -36,6 +56,9 @@ Then restart OpenCode. The commands will be available immediately.
 | `/yunc_security` | "security audit", "check vulnerabilities", "stride analysis" | Forked subagent |
 | `/yunc_ship` | "ship release", "deploy this", "prepare pr" | Inline |
 | `/yunc_learn` | "generate docs", "update documentation", "explain codebase" | Inline |
+| **`/yunc_context_build`** | "build context", "research this", "gather context" | Inline |
+| **`/yunc_context_enforce`** | "enforce constraints", "validate spec", "reality check" | Inline |
+| **`/yunc_run_validated`** | "run validated", "execute with context", "safe run" | Forked subagent |
 
 ## Quick Start
 
@@ -137,12 +160,40 @@ The skill automatically detects your project type and test runner:
 - **Ruby**: RSpec
 - **Java**: Maven, Gradle
 
+## Standalone CLI
+
+You can also run the Reality-Aligned pipeline from the command line:
+
+```bash
+# Build context
+python yunc.py context:build "build a REST API for payments"
+
+# Enforce constraints on a spec
+python yunc.py context:enforce spec.json
+
+# Run a validated task
+python yunc.py run:validated "build a REST API for payments"
+```
+
+All CLI commands output structured JSON.
+
 ## Project Structure
 
 ```
 .opencode/
 ├── skills/yunc-agent/
 │   ├── SKILL.md                          # Entry point + rules
+│   ├── agents/
+│   │   ├── context_acquisition/          # CAA: query planner, research loop, signals, credibility, graph
+│   │   ├── context_enforcement/          # CEA: constraints, gap detection, adversarial cases, spec rewriter
+│   │   └── execution/                    # Validated execution loop gated by CAA + CEA
+│   ├── schemas/
+│   │   ├── context_graph.json            # Schema for CAA output
+│   │   ├── validated_spec.json           # Schema for CEA output
+│   │   ├── execution_result.json         # Schema for execution output
+│   │   └── refusal.json                 # Schema for refusal output
+│   ├── memory/
+│   │   └── context_memory.json          # Persistent constraint/failure/pattern memory
 │   ├── references/
 │   │   ├── 01-plan-protocol.md           # Requirements → architecture → tasks
 │   │   ├── 02-develop-protocol.md        # TDD/BDD code generation
@@ -154,10 +205,14 @@ The skill automatically detects your project type and test runner:
 │   │   ├── 08-meta-harness.md            # Self-improvement layer
 │   │   ├── gotchas.md                    # Living anti-patterns
 │   │   └── sdlc-checklist.md             # Cross-phase verification
-│   └── scripts/
-│       ├── detect-stack.sh               # Auto-detect language & test runner
-│       ├── verify.sh                     # Generic verify wrapper
-│       └── log-result.sh                 # TSV append helper
+│   ├── scripts/
+│   │   ├── detect-stack.sh               # Auto-detect language & test runner
+│   │   ├── verify.sh                     # Generic verify wrapper
+│   │   ├── log-result.sh                 # TSV append helper
+│   │   ├── context-build.sh             # CAA wrapper
+│   │   ├── context-enforce.sh           # CEA wrapper
+│   │   └── run-validated.sh             # Validated execution wrapper
+│   └── tests/context_pipeline/           # Test harness with metrics
 └── commands/
     ├── yunc_agent.md                     # /yunc_agent
     ├── yunc_plan.md                      # /yunc_plan
@@ -166,7 +221,10 @@ The skill automatically detects your project type and test runner:
     ├── yunc_debug.md                     # /yunc_debug
     ├── yunc_security.md                  # /yunc_security
     ├── yunc_ship.md                      # /yunc_ship
-    └── yunc_learn.md                     # /yunc_learn
+    ├── yunc_learn.md                     # /yunc_learn
+    ├── yunc_context_build.md            # /yunc_context_build
+    ├── yunc_context_enforce.md          # /yunc_context_enforce
+    └── yunc_run_validated.md            # /yunc_run_validated
 ```
 
 ## License

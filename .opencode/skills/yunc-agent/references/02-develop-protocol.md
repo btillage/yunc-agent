@@ -9,8 +9,14 @@
 ## Inputs
 
 - `plan/{latest}/tasks.md` (if exists)
+- **Validated spec + constraints + test cases** from CEA
 - Current codebase state
 - Stack detection results from `scripts/detect-stack.sh`
+
+## Pre-Condition
+
+Development MUST NOT begin until the task has passed CEA validation. Every code change
+must respect the documented constraints, failure modes, and environment assumptions.
 
 ## Outputs
 

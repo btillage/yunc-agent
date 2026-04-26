@@ -1,0 +1,24 @@
+{
+  "entries": [
+    {
+      "timestamp": "2026-04-26T06:13:48.738782+00:00",
+      "task": "build a REST API for payments",
+      "constraints": [],
+      "success": false,
+      "refusal_reason": "Critical reality gaps detected: 1",
+      "failures": [],
+      "validated_patterns": []
+    },
+    {
+      "timestamp": "2026-04-26T06:15:36.351400+00:00",
+      "task": "build a REST API for payments",
+      "constraints": [],
+      "success": false,
+      "refusal_reason": "Critical reality gaps detected: 1",
+      "failures": [],
+      "validated_patterns": []
+    }
+  ],
+  "constraint_frequency": {},
+  "pattern_frequency": {}
+}

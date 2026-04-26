@@ -1,0 +1,11 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Refusal",
+  "type": "object",
+  "properties": {
+    "status": {"type": "string", "enum": ["REFUSED"]},
+    "reason": {"type": "string"},
+    "required_context": {"type": "array", "items": {"type": "string"}}
+  },
+  "required": ["status", "reason", "required_context"]
+}

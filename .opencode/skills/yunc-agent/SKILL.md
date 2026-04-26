@@ -3,7 +3,8 @@ name: yunc-agent
 description: |
   Autonomous SDLC (Software Development Life Cycle) skill for project-local use.
   Trigger phrases: "run yunc", "full sdlc cycle", "optimize everything", "plan feature", "design architecture", "write code", "implement feature", "build this", "write tests", "increase coverage", "run tests", "hunt bugs", "fix errors", "debug this", "find issue", "security audit", "check vulnerabilities", "stride analysis", "ship release", "deploy this", "prepare pr", "generate docs", "update documentation", "explain codebase".
-  This skill runs the full SDLC loop: Plan → Develop → Test → Debug → Security → Ship → Learn, with autonomous iteration and mechanical verification.
+   This skill runs the full SDLC loop: Plan → Develop → Test → Debug → Security → Ship → Learn, with autonomous iteration and mechanical verification.
+   NEW: All execution is gated by the Reality-Aligned Agent Pipeline — Context Acquisition (CAA) → Context Enforcement (CEA) → Validated Execution.
 tools:
   - bash
   - read
@@ -19,30 +20,60 @@ disable-model-invocation: false
 
 Turn any coding session into a relentless, measurable improvement engine.
 
+## Reality-Aligned Pipeline
+
+All execution MUST pass through the context gate:
+
+```
+Codebase / Idea
+      ↓
+[Context Acquisition Agent]  ← queries + research + signals + graph
+      ↓
+[Context Graph + Priors]     ← memory/context_memory.json
+      ↓
+[Context Enforcement Agent]  ← constraints + gaps + adversarial cases
+      ↓
+[Validated Spec + Constraints + Tests]
+      ↓
+  IF valid → [Execution Agent] → [Feedback → Memory → Evolution]
+  IF invalid → REFUSE + return missing context
+```
+
 ## How It Works
 
 ```
 LOOP (for each phase, or across phases):
-  1. Review current state + git history + results log
-  2. Pick the next change (based on what worked, what failed, what's untried)
-  3. Make ONE focused change
-  4. Git commit (before verification)
-  5. Run mechanical verification (tests, benchmarks, scores, checklists)
-  6. If improved → keep. If worse → git revert. If crashed → fix or skip.
-  7. Log the result
-  8. Repeat until done or interrupted.
+  1. Validate context via CAA + CEA. If missing → REFUSE.
+  2. Review current state + git history + results log
+  3. Pick the next change (based on what worked, what failed, what's untried)
+  4. Make ONE focused change
+  5. Git commit (before verification)
+  6. Run mechanical verification (tests, benchmarks, scores, checklists)
+  7. If improved → keep. If worse → git revert. If crashed → fix or skip.
+  8. Log the result
+  9. Feed constraints and failures back into memory/context_memory.json
+  10. Repeat until done or interrupted.
 ```
 
-## 8 Critical Rules
+## 9 Critical Rules
 
-1. **Loop until done** — unbounded: forever. Bounded: N iterations then summarize.
-2. **Read before write** — understand full context before modifying.
-3. **One change per iteration** — atomic changes. If it breaks, you know why.
-4. **Mechanical verification only** — no subjective "looks good." Use metrics.
-5. **Automatic rollback** — failed changes revert instantly.
-6. **Simplicity wins** — equal results + less code = KEEP.
-7. **Git is memory** — experiments committed with `experiment:` prefix, `git revert` preserves failed experiments in history. Agent MUST read `git log` + `git diff` before each iteration.
-8. **When stuck, think harder** — re-read, combine near-misses, try radical changes.
+1. **Context before code** — Every execution MUST be preceded by CAA + CEA validation. No exceptions.
+2. **Loop until done** — unbounded: forever. Bounded: N iterations then summarize.
+3. **Read before write** — understand full context before modifying.
+4. **One change per iteration** — atomic changes. If it breaks, you know why.
+5. **Mechanical verification only** — no subjective "looks good." Use metrics.
+6. **Automatic rollback** — failed changes revert instantly.
+7. **Simplicity wins** — equal results + less code = KEEP.
+8. **Git is memory** — experiments committed with `experiment:` prefix, `git revert` preserves failed experiments in history. Agent MUST read `git log` + `git diff` before each iteration.
+9. **When stuck, think harder** — re-read, combine near-misses, try radical changes.
+
+## Execution Gate Rules
+
+- If constraints are missing → REFUSE execution.
+- If failure modes are not documented → REFUSE execution.
+- If environment assumptions are unspecified → REFUSE execution.
+- If low confidence signals or unresolved contradictions → REFUSE execution.
+- Refusal output must be structured JSON with `status: REFUSED`, `reason`, and `required_context`.
 
 ## Quick Decision Guide
 
@@ -56,6 +87,9 @@ LOOP (for each phase, or across phases):
 | Run security audit | `/yunc_security` |
 | Ship a release or PR | `/yunc_ship` |
 | Generate or update docs | `/yunc_learn` |
+| **Build real-world context** | `/yunc_context_build` |
+| **Enforce constraints on spec** | `/yunc_context_enforce` |
+| **Run with context validation** | `/yunc_run_validated` |
 
 ## Guard — Prevent Regressions
 
